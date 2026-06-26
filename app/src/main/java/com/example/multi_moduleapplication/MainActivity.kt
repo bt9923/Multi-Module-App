@@ -4,13 +4,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -18,15 +18,19 @@ import com.example.core_navigation.FeatureGraph
 import com.example.multi_moduleapplication.ui.theme.MultiModuleApplicationTheme
 import com.example.splash.ui.Splash
 import com.example.home.nav.homeGraph
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Must be called before super.onCreate() so the system splash uses our theme.
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             MultiModuleApplicationTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    SplashScreen(
+                    AppNavHost(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -36,27 +40,27 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun SplashScreen(modifier: Modifier = Modifier) {
+fun AppNavHost(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
 
     NavHost(
         navController = navController,
-        startDestination = FeatureGraph.SplashRoute // Iniciamos siempre en el Splash
+        startDestination = FeatureGraph.SplashRoute, // Iniciamos siempre en el Splash
+        modifier = modifier
     ) {
-        // Pantalla inicial local del módulo :app o de un :feature:splash
+        // Pantalla inicial de :splash (start destination = la "splash" real)
         composable<FeatureGraph.SplashRoute> {
-            Splash(modifier = Modifier.padding(16.dp), navController = navController)
+            Splash(navController = navController)
         }
 
-        // Grafos de los otros módulos de características
         homeGraph(navController)
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun AppNavHostPreview() {
     MultiModuleApplicationTheme {
-        SplashScreen()
+        AppNavHost()
     }
 }

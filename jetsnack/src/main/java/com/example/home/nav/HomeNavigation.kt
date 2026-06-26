@@ -5,14 +5,14 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import com.example.core_navigation.FeatureGraph
-import com.example.home.ui.ListActivity
+import com.example.home.ui.MatchScreen
 import kotlinx.serialization.Serializable
 
 
 fun NavGraphBuilder.homeGraph(navController: NavController) {
     navigation<FeatureGraph.HomeRoute>(startDestination = HomeScreenRoute) {
         composable<HomeScreenRoute> {
-            ListActivity()
+            MatchScreen()
         }
         // Destino expuesto en :core:navigation
         /*composable<UserProfile> { backStackEntry ->

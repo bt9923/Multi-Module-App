@@ -2,4 +2,12 @@
 <resources>
 
     <style name="Theme.MultiModuleApplication" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Launcher theme: the OS system splash is made to blend in (plain white background,
+         no icon) so it hands off invisibly to the composable Splash. -->
+    <style name="Theme.MultiModuleApplication.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@android:color/white</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_blank_icon</item>
+        <item name="postSplashScreenTheme">@style/Theme.MultiModuleApplication</item>
+    </style>
 </resources>

@@ -10,9 +10,10 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+private const val DELAY_SPLASH = 2500L
+
 @HiltViewModel
 class SplashViewModel @Inject constructor(
-    // Inyectas tus casos de uso de la capa de Dominio aquí
     // private val checkUserSessionUseCase: CheckUserSessionUseCase
 ) : ViewModel() {
 
@@ -25,15 +26,14 @@ class SplashViewModel @Inject constructor(
 
     private fun startSplashTimer() {
         viewModelScope.launch {
-            delay(2000) // El delay de 2 segundos solicitado
+            delay(DELAY_SPLASH) // El delay de 2 segundos solicitado
 
-            // Aquí evalúas tu lógica de negocio
             val isLoggedIn = false // Ejemplo: simulación de consulta al caso de uso
 
             if (isLoggedIn) {
-                _navigationTarget.emit(FeatureGraph.SplashRoute)
-            } else {
                 //_navigationTarget.emit(AuthGraph)
+            } else {
+                _navigationTarget.emit(FeatureGraph.HomeRoute)
             }
         }
     }

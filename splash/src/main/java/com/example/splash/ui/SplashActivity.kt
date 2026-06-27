@@ -1,20 +1,18 @@
 package com.example.splash.ui
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.Color
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import com.dotlottie.dlplayer.Mode
 import com.example.core_navigation.FeatureGraph
-import com.example.splash.R
 import com.example.splash.viewmodel.SplashViewModel
+import com.lottiefiles.dotlottie.core.compose.ui.DotLottieAnimation
+import com.lottiefiles.dotlottie.core.util.DotLottieSource
 
 @Composable
 fun Splash(
@@ -31,14 +29,14 @@ fun Splash(
         }
     }
 
-    Box(
-        modifier = modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Image(
-            painter = painterResource(R.drawable.ic_launcher_foreground),
-            contentDescription = "Splash",
-            modifier = Modifier.size(160.dp)
-        )
-    }
+
+    DotLottieAnimation(
+        source = DotLottieSource.Url("https://lottie.host/6b71fc1b-117f-4d17-a9ee-55e262ab115a/sH9Ht4PkuV.lottie"),
+        autoplay = true,
+        loop = true,
+        speed = 1.5f,
+        useFrameInterpolation = false,
+        playMode = Mode.FORWARD,
+        modifier = modifier.background(Color.Black).fillMaxSize()
+    )
 }

@@ -5,7 +5,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import com.example.core_navigation.FeatureGraph
-import com.example.home.ui.MatchScreen
+import com.example.home.ui.view.MatchScreen
 import kotlinx.serialization.Serializable
 
 

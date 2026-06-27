@@ -47,6 +47,7 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
 
     implementation("androidx.activity:activity-compose:1.4.0")
+    implementation("com.github.LottieFiles:dotlottie-android:0.14.3")
 
     // Hilt
     implementation(libs.hilt.android)

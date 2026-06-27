@@ -2,7 +2,7 @@ package com.example.home.domain.model
 
 /**
  * Domain representation of a single match, decoupled from the network DTOs.
- * The UI ([com.example.home.ui.ResultCard]) consumes this model.
+ * The UI ([com.example.home.ui.view.ResultCard]) consumes this model.
  */
 data class Match(
     /** Stable identifier; the API has no id, so the match url is used. */

@@ -1,4 +1,4 @@
-package com.example.home.ui
+package com.example.home.ui.view
 
 import android.graphics.RenderEffect
 import android.graphics.Shader
@@ -140,7 +140,9 @@ fun Team(modifier: Modifier, team: Team) {
             placeholder = painterResource(R.drawable.ic_launcher_background),
             error = painterResource(R.drawable.ic_launcher_background),
             contentDescription = "Team",
-            modifier = Modifier.size(dimensionResource(R.dimen.icon_size))
+            modifier = Modifier
+                .size(dimensionResource(R.dimen.icon_size))
+                .clip(RoundedCornerShape(dimensionResource(R.dimen.padding_8)))
         )
         Spacer(Modifier.size(dimensionResource(R.dimen.padding_8)))
         Text(

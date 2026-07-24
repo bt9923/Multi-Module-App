@@ -1,7 +1,6 @@
 package com.example.home.ui.view
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,7 +11,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -54,35 +52,25 @@ fun MatchScreen(
         }
 
         is MatchUiState.Success -> {
-            state.matches.fold(
-                onSuccess = { matches ->
-                    LazyColumn (
-                        modifier = modifier.fillMaxSize(),
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        item {
-                            Carousel(matches, Modifier)
-                        }
-                        items(matches) { matchData ->
-                            ResultCard(
-                                matchData,
-                                modifier = Modifier.padding(
-                                    horizontal = dimensionResource(R.dimen.padding_16),
-                                    vertical = dimensionResource(R.dimen.padding_8)
-                                )
-                            )
-                        }
+                LazyColumn (
+                    modifier = modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    item {
+                        Carousel(state.matches, Modifier)
                     }
-                },
-                onFailure = { error ->
-                    ErrorMessage(
-                        message = error.localizedMessage ?: "Unknown Error",
-                        modifier = modifier
-                    )
+                    items(state.matches) { matchData ->
+                        ResultCard(
+                            matchData,
+                            modifier = Modifier.padding(
+                                horizontal = dimensionResource(R.dimen.padding_16),
+                                vertical = dimensionResource(R.dimen.padding_8)
+                            )
+                        )
+                    }
                 }
-            )
-        }
+            }
 
         is MatchUiState.Error -> {
             ErrorMessage(message = state.message, modifier = modifier)
@@ -115,12 +103,10 @@ private fun Carousel(matches: List<Match>, modifier: Modifier = Modifier) {
 
 @Composable
 private fun ErrorMessage(message: String, modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(text = message)
-    }
+    ErrorCard(
+        message,
+        modifier = modifier,
+    )
 }
 
 @Preview(showBackground = true)

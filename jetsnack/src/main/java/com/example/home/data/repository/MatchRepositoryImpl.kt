@@ -5,7 +5,9 @@ import com.example.home.data.remote.SportScoreApi
 import com.example.home.domain.model.Match
 import com.example.home.domain.repository.MatchRepository
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import javax.inject.Inject
 
 /**
@@ -17,12 +19,12 @@ class MatchRepositoryImpl @Inject constructor(
     private val ioDispatcher: CoroutineDispatcher,
 ) : MatchRepository {
 
-    override suspend fun getMatches(sport: String, limit: Int): Result<List<Match>> =
-        withContext(ioDispatcher) {
-            runCatching {
-                api.getMatches(sport = sport, limit = limit)
-                    .matches
-                    .map { it.toDomain() }
-            }
+    override suspend fun getMatches(sport: String, limit: Int): Flow<List<Match>> =
+        flow {
+            emit(
+                api.getMatches(sport = sport, limit = limit).matches.map { it.toDomain() }
+            )
         }
+            .flowOn(ioDispatcher)
+
 }

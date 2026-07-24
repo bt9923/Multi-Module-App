@@ -70,4 +70,7 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging.interceptor)
     implementation(libs.kotlinx.serialization.json)
+
+    //Lottie
+    implementation(libs.dotlottie.android)
 }

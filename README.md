@@ -149,3 +149,7 @@ Kotlin Android plugin). Two settings in `gradle.properties` make the toolchain w
   generated source sets.
 - `kotlin-stdlib` is pinned in the root `build.gradle.kts` to a version the built-in
   compiler can read (a transitive dependency otherwise pulls a newer, incompatible stdlib).
+
+DEMO
+
+https://github.com/user-attachments/assets/1a7ea1db-f388-453f-81ad-33d1c65304e9
